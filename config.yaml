@@ -23,7 +23,7 @@ default_size: standard
 cloud: SECURE
 min_cuda_version: "12.8"
 ports:
-  - 8000/http   # just serve
+  - 8000/http   # just report-serve
 
 # Placement: any North American DC. allowed_regions is a repo alias, not a RunPod
 # field: a launcher expands it to dataCenterIds by filtering `runpodctl datacenter
@@ -37,7 +37,7 @@ allowed_regions:
 # Weights volume. Create once (name only, no size: usage-billed), attach at pod
 # create: REST v2 mounts.global[].path; the console mounts it at /workspace when
 # no network volume is attached. Read the actual path back; set MODELS_DIR to it
-# before `just setup` (setup.sh and common.py honor MODELS_DIR). If hf download
+# before `just remote-setup` (setup.sh and common.py honor MODELS_DIR). If hf download
 # trips on the object-backed limits, download to the container disk and copy.
 storage:
   global_volume_name: qwen21-edit-weights

@@ -3,6 +3,12 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
+# Pod images (Ubuntu 24.04) mark the system Python externally managed (PEP 668).
+export PIP_BREAK_SYSTEM_PACKAGES=1
+
+# Optional local secrets (e.g. HF_TOKEN for higher download rate limits); git-ignored.
+if [ -f .env ]; then set -a; . ./.env; set +a; fi
+
 # VideoX-Fun commit that the runner code was written against.
 VFX_SHA="${VFX_SHA:-ad03d884958b70cb53c0cbb8b5aa227955930db8}"
 

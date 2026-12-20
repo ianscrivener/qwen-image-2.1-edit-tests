@@ -28,19 +28,19 @@ Target: 20 cases per pathway. Only Pose exists so far (`cases/pose.json`).
 
 ## Run it (GPU box; an 80 GB card avoids offload fiddling)
 
-Pod sizes live in `config.yaml` (named sizes: `budget` 48 GB, `standard` A100 80 GB, `fast` H100 80 GB). Nothing reads it yet — pick a size when you create the pod. Weights can live on a RunPod global volume (survives terminate, first 100 GB free): set `MODELS_DIR` to its mount path before `just setup`.
+Pod sizes live in `config.yaml` (named sizes: `budget` 48 GB, `standard` A100 80 GB, `fast` H100 80 GB). Nothing reads it yet — pick a size when you create the pod. Weights can live on a RunPod global volume (survives terminate, first 100 GB free): set `MODELS_DIR` to its mount path before `just remote-setup`.
 
 ```bash
 pip install rust-just      # provides `just` (other install options: https://just.systems)
 git clone https://github.com/ianscrivener/qwen-image-2.1-edit-tests
 cd qwen-image-2.1-edit-tests
 just                       # lists the recipes
-just setup                 # VideoX-Fun at a pinned commit, deps, model weights (large downloads)
-just all                   # inputs -> run 3 arms -> score -> report (pose)
-just serve                 # then open :8000/report/pose.html
+just remote-setup          # VideoX-Fun at a pinned commit, deps, model weights (large downloads)
+just remote-all            # inputs -> run 3 arms -> score -> report (pose)
+just report-serve          # then open :8000/report/pose.html
 ```
 
-Individual steps: `just inputs`, `just run`, `just score`, `just report`, `just check`.
+Individual steps: `just remote-inputs`, `just remote-run`, `just report-score`, `just report-build`, `just dev-check`.
 
 ## What is measured
 

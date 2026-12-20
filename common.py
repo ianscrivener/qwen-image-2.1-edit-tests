@@ -5,6 +5,13 @@ import subprocess
 import sys
 from pathlib import Path
 
+import torch
+
+# torch 2.9 removed torch.jit.script; VideoX-Fun's MOVA audio VAE and controlnet_aux's
+# TEED still apply it at import time. No-op shim, installed before either package loads.
+if not hasattr(torch.jit, "script"):
+    torch.jit.script = lambda obj: obj
+
 ROOT = Path(__file__).resolve().parent
 VFX_DIR = Path(os.environ.get("VIDEOX_FUN_DIR", ROOT / "third_party" / "VideoX-Fun"))
 MODELS_DIR = Path(os.environ.get("MODELS_DIR", ROOT / "models"))
@@ -63,7 +70,6 @@ def build_pipeline(kind, memory_mode="model_group_offload"):
     if str(VFX_DIR) not in sys.path:
         sys.path.insert(0, str(VFX_DIR))
 
-    import torch
     from diffusers import FlowMatchEulerDiscreteScheduler
     from omegaconf import OmegaConf
     from videox_fun.dist import set_multi_gpus_devices

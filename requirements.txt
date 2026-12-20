@@ -1,5 +1,6 @@
 # Extra deps on top of VideoX-Fun's own requirements (setup.sh installs both).
 controlnet-aux
+matplotlib   # controlnet_aux imports it lazily when drawing hand keypoints
 opencv-python-headless
 numpy
 pillow
@@ -10,3 +11,6 @@ omegaconf
 # Qwen3VL needs >=4.57; VideoX-Fun's >=4.46.2 floor lets pip keep an older preinstalled
 # version, which silently disables Qwen3VL. Cap <5 until the pinned SHA is verified on 5.x.
 transformers>=4.57,<5
+# diffusers >=0.40 imports resolve_revision from huggingface_hub, but transformers 4.57
+# holds hub <1.0 (0.36.x), which lacks it. 0.36.0 verified with the pinned VideoX-Fun.
+diffusers==0.36.0

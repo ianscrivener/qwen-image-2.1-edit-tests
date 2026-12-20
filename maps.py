@@ -11,9 +11,18 @@ _cache = {}
 
 def _openpose():
     if "openpose" not in _cache:
+        import torch
         from controlnet_aux import OpenposeDetector
 
-        _cache["openpose"] = OpenposeDetector.from_pretrained("lllyasviel/Annotators")
+        # The annotator .pth files are pre-1.6 legacy format; torch>=2.6 defaults to
+        # weights_only=True and rejects them. lllyasviel/Annotators is the trusted
+        # upstream, so allow full unpickling only while the detector loads.
+        orig_load = torch.load
+        torch.load = lambda *a, **k: orig_load(*a, **{**k, "weights_only": False})
+        try:
+            _cache["openpose"] = OpenposeDetector.from_pretrained("lllyasviel/Annotators")
+        finally:
+            torch.load = orig_load
     return _cache["openpose"]
 
 

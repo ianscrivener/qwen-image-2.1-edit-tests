@@ -31,7 +31,7 @@ Repo: `ianscrivener/qwen-image-2.1-edit-tests`. Description: "Comparing how Qwen
 **Goals**
 - Reproducible head-to-head on identical inputs: same reference map, same prompt, same seed.
 - Machine metrics plus human-eye judging. The human eye is the final judge.
-- Anyone can fork the repo and rerun it (`just setup`, then `just all`).
+- Anyone can fork the repo and rerun it (`just remote-setup`, then `just remote-all`).
 - Lean: plain Python plus a `justfile`, no automation until needed.
 
 **Non-goals (for now)**
@@ -77,7 +77,7 @@ Target is 20 cases per pathway. **Currently implemented: Pose, 3 cases** (hand o
 | Item | State |
 |------|-------|
 | Python pipeline: `make_inputs.py`, `run.py`, `score.py`, `report.py`, `common.py`, `maps.py` | Written; syntax-checked only |
-| `justfile` (`setup`, `inputs`, `run`, `score`, `report`, `all`, `serve`, `check`, `clean-results`) | Done; `just --list` and `--dry-run` verified |
+| `justfile` (`dev-check`, `remote-setup`, `remote-inputs`, `remote-run`, `remote-all`, `report-score`, `report-build`, `report-serve`, `util-clean-results`; grouped by workflow stage) | Done; `just --list` and `--dry-run` verified |
 | `setup.sh` (pins VideoX-Fun, downloads weights) | Written, untested |
 | `PREDICTIONS.md`, `README.md` | Done |
 | Remaining 4 pathways × 20 cases and their map extractors | Not started |
@@ -103,7 +103,7 @@ report.py              -> data/report/<pathway>.html
 ## 8. Environment
 
 - **Run:** a RunPod pod set up by the user. 80 GB GPU suggested; 48 GB may work with group offload (unverified).
-- **Setup:** `pip install rust-just`, then `just setup` (clones VideoX-Fun at a pinned SHA and downloads `Qwen/Qwen-Image-2.1` and the ControlNet weights).
+- **Setup:** `pip install rust-just`, then `just remote-setup` (clones VideoX-Fun at a pinned SHA and downloads `Qwen/Qwen-Image-2.1` and the ControlNet weights).
 - **Credentials:** the RunPod API key lives only as a GitHub secret and is never pasted into chat. A future workflow would be `workflow_dispatch` only, behind a reviewer-gated `runpod` Environment, with auto-terminate and teardown on failure.
 
 ## 9. Decisions and rationale
