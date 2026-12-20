@@ -1,0 +1,71 @@
+# Pod sizes for the Ref-vs-Ctrl runs (PRD §8). Nothing reads this file yet: pick a
+# size and create the pod manually. A future launcher can map these fields straight
+# onto runpodctl pod create / REST v2 (gpu_id, gpu_count, disk, ports, cloud,
+# dataCenterIds, mounts.global).
+#
+# Facts behind the numbers (verified 2026-12-20):
+#   weights on disk: 33.1 GB base + 7.6 GB control ~= 41 GB
+#   model_group_offload holds the whole model in CPU RAM: ~41 GB peak
+#   bf16 needs Ampere or newer; single GPU only (the pipelines run ulysses=ring=1)
+#   prices: runpodctl gpu list, secure cloud, 2026-12-20 — they drift
+#
+# min_ram_gb is a requirement, not a pod-create field: RAM comes with the host
+# offering. Check it after deploy (free -g); below 64 GB, group offload may swap.
+# Template: a current runpod/pytorch image (cu12.8+, torch 2.8+).
+#
+# Storage: weights on a global volume — survives terminate, any DC, first 100 GB
+# stored free (requests billed from the first). Object-backed beta: no file
+# locking, atomic rename or permission bits, so keep the git repo and data/ on
+# the container disk. No pod volume disk: a global volume cannot combine with
+# one (400). Container disk is wiped on STOP — push results before stopping.
+
+default_size: standard
+cloud: SECURE
+min_cuda_version: "12.8"
+ports:
+  - 8000/http   # just serve
+
+# Placement: any North American DC. allowed_regions is a repo alias, not a RunPod
+# field: a launcher expands it to dataCenterIds by filtering `runpodctl datacenter
+# list` on location == NORTH_AMERICA. Snapshot 2026-12-20 (20 DCs): CA-MTL-1,
+# CA-MTL-3, CA-MTL-4, US-CA-2, US-CO-1, US-GA-2, US-IL-1, US-KS-2, US-MD-1,
+# US-MO-1, US-MO-2, US-NC-1, US-NC-2, US-NC-3, US-NE-1, US-PA-1, US-TX-3,
+# US-TX-4, US-WA-1, US-WA-2. Re-read the catalog at launch; DCs come and go.
+allowed_regions:
+  - north-america
+
+# Weights volume. Create once (name only, no size: usage-billed), attach at pod
+# create: REST v2 mounts.global[].path; the console mounts it at /workspace when
+# no network volume is attached. Read the actual path back; set MODELS_DIR to it
+# before `just setup` (setup.sh and common.py honor MODELS_DIR). If hf download
+# trips on the object-backed limits, download to the container disk and copy.
+storage:
+  global_volume_name: qwen21-edit-weights
+  global_volume_mount: /models   # console default: /workspace
+
+sizes:
+  budget:
+    gpu_id: NVIDIA A40            # alt: NVIDIA RTX A6000 ($0.69/hr, low stock)
+    gpu_count: 1
+    vram_gb: 48
+    min_ram_gb: 64
+    container_disk_gb: 30
+    memory_mode: model_group_offload
+    secure_price_per_hr: 0.59
+    # PRD §8: 48 GB may work with group offload — unverified. On OOM, use standard.
+  standard:
+    gpu_id: NVIDIA A100-SXM4-80GB   # alt: NVIDIA A100 80GB PCIe ($2.09/hr, low stock)
+    gpu_count: 1
+    vram_gb: 80
+    min_ram_gb: 64
+    container_disk_gb: 30
+    memory_mode: model_group_offload
+    secure_price_per_hr: 2.19
+  fast:
+    gpu_id: NVIDIA H100 80GB HBM3   # alt: NVIDIA H100 NVL (94 GB, $3.19/hr, low stock)
+    gpu_count: 1
+    vram_gb: 80
+    min_ram_gb: 64
+    container_disk_gb: 30
+    memory_mode: model_group_offload
+    secure_price_per_hr: 4.39

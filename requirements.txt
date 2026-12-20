@@ -7,3 +7,6 @@ requests
 huggingface_hub
 safetensors
 omegaconf
+# Qwen3VL needs >=4.57; VideoX-Fun's >=4.46.2 floor lets pip keep an older preinstalled
+# version, which silently disables Qwen3VL. Cap <5 until the pinned SHA is verified on 5.x.
+transformers>=4.57,<5

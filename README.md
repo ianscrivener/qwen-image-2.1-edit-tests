@@ -28,6 +28,8 @@ Target: 20 cases per pathway. Only Pose exists so far (`cases/pose.json`).
 
 ## Run it (GPU box; an 80 GB card avoids offload fiddling)
 
+Pod sizes live in `config.yaml` (named sizes: `budget` 48 GB, `standard` A100 80 GB, `fast` H100 80 GB). Nothing reads it yet — pick a size when you create the pod. Weights can live on a RunPod global volume (survives terminate, first 100 GB free): set `MODELS_DIR` to its mount path before `just setup`.
+
 ```bash
 pip install rust-just      # provides `just` (other install options: https://just.systems)
 git clone https://github.com/ianscrivener/qwen-image-2.1-edit-tests
@@ -49,7 +51,8 @@ Individual steps: `just inputs`, `just run`, `just score`, `just report`, `just 
 ## Layout
 
 ```
-justfile               entry point: `just` lists the recipes
+justfile               entry point: `just` lists the recipes (see JUSTFILE.md)
+config.yaml            named pod sizes for RunPod (reference for now)
 cases/<pathway>.json   prompts + how each source image is made
 common.py              paths, settings, model loading
 maps.py                control-map extractors (pose so far)

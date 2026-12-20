@@ -17,7 +17,7 @@ setup:
 inputs pathway=default_pathway:
     python make_inputs.py --pathway {{pathway}}
 
-# Run arms over a pathway (arms: comma list of ref, ref_instr, ctrl)
+# Run arms over a pathway 
 run arms=default_arms pathway=default_pathway seeds=default_seeds:
     python run.py --pathway {{pathway}} --arms {{arms}} --seeds {{seeds}}
 
@@ -41,6 +41,7 @@ check:
     python -m py_compile common.py maps.py make_inputs.py run.py score.py report.py
     bash -n setup.sh
     python -c "import glob, json; [json.load(open(f)) for f in glob.glob('cases/*.json')]; print('cases OK')"
+    python -c "import yaml; c = yaml.safe_load(open('config.yaml')); assert c['default_size'] in c['sizes']; print('config OK')"
     find . -name __pycache__ -prune -exec rm -rf {} +
 
 # Delete generated outputs, scores and reports (keeps inputs and models)
