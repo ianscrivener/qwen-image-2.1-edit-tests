@@ -1,0 +1,32 @@
+{
+  "pathway": "pose",
+  "cases": [
+    {
+      "id": "pose-01-hand-on-hip",
+      "tags": ["single", "easy", "photo-to-photo"],
+      "source": {
+        "generate": "Full-body photo of a young woman standing facing the camera with one hand on her hip, plain light-grey studio background, soft even lighting, sharp focus, entire body visible from head to feet.",
+        "seed": 1001
+      },
+      "prompt": "A full-body portrait of a young woman standing confidently with one hand on her hip, long wavy silver hair, wearing a deep red wool coat over black leather boots, on a rain-slicked neon-lit Tokyo street at night, reflections of pink and blue signs on the wet asphalt, shallow depth of field, cinematic colour grading, photorealistic."
+    },
+    {
+      "id": "pose-02-dance-spin",
+      "tags": ["single", "dynamic", "style-shift"],
+      "source": {
+        "generate": "Full-body photo of a dancer in mid-spin with both arms stretched wide and one leg raised, plain light-grey studio background, soft even lighting, entire body visible from head to feet.",
+        "seed": 1002
+      },
+      "prompt": "A Dutch Golden Age style oil painting of a dancer in an emerald green silk gown caught mid-spin, the fabric swirling around her, in a candle-lit baroque ballroom with marble columns and a chequered floor, warm chiaroscuro lighting, visible brushwork, rich dark shadows."
+    },
+    {
+      "id": "pose-03-two-people-handshake",
+      "tags": ["multi-person", "hard", "photo-to-photo"],
+      "source": {
+        "generate": "Full-body photo of two people shaking hands, seen from the side, standing apart at arm's length, plain light-grey studio background, soft even lighting, both bodies fully visible from head to feet.",
+        "seed": 1003
+      },
+      "prompt": "Two astronauts in white suits shaking hands on the rust-red surface of Mars at sunrise, dust drifting around their boots, a small lander and rocky hills in the background, low golden sunlight reflecting off their visors, photorealistic, highly detailed."
+    }
+  ]
+}

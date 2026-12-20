@@ -1,0 +1,9 @@
+# Extra deps on top of VideoX-Fun's own requirements (setup.sh installs both).
+controlnet-aux
+opencv-python-headless
+numpy
+pillow
+requests
+huggingface_hub
+safetensors
+omegaconf
